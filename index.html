@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15130f">
+  <meta name="description" content="داشبورد مدیریت مطالعه GOLDEN PATH برای کنکور تجربی ۱۴۰۶">
+  <title>GOLDEN PATH | مسیر طلایی</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="crown">♛</div>
+      <div><div class="brand-title">GOLDEN PATH</div><small>مسیر طلایی • کنکور ۱۴۰۶</small></div>
+    </div>
+    <button id="installBtn" class="install hidden" type="button">نصب برنامه</button>
+  </header>
+
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <span class="eyebrow">PERSONAL STUDY COMMAND CENTER</span>
+        <h1>هر روز، یک قدم جلوتر</h1>
+        <p>یادگیری • تمرین • تحلیل • مرور</p>
+      </div>
+      <div class="hero-mark">✦</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat card"><span>وظایف امروز</span><strong id="todayDone">۰/۰</strong><small>تکمیل‌شده</small></article>
+      <article class="stat card"><span>ساعت مطالعه هفته</span><strong id="weekHours">۰</strong><small>ساعت مفید</small></article>
+      <article class="stat card"><span>تست‌های هفته</span><strong id="weekTests">۰</strong><small>تست ثبت‌شده</small></article>
+      <article class="stat card"><span>مرورهای باقی‌مانده</span><strong id="pendingReviews">۰</strong><small>نیازمند رسیدگی</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="بخش‌های برنامه">
+      <button class="tab active" data-view="daily">روزانه</button>
+      <button class="tab" data-view="performance">عملکرد</button>
+      <button class="tab" data-view="mistakes">اشتباهات</button>
+      <button class="tab" data-view="weekly">هفتگی</button>
+      <button class="tab" data-view="reviews">مرور</button>
+    </nav>
+
+    <section id="view-daily" class="view active">
+      <div class="section-head"><div><span class="eyebrow">01 / DAILY PLANNER</span><h2>برنامه روزانه</h2></div><input id="dailyDate" type="date" aria-label="تاریخ برنامه"></div>
+      <div class="card pad">
+        <label for="dailyGoal">مأموریت اصلی امروز</label>
+        <input id="dailyGoal" placeholder="مثلاً تسلط بر گفتار دوم فصل..." maxlength="160">
+        <div class="progress-line"><span id="taskProgress"></span></div>
+        <div class="muted small" id="taskProgressText">۰٪ انجام شده</div>
+        <div class="task-list" id="taskList"></div>
+        <form id="addTaskForm" class="inline-form">
+          <input id="newTask" placeholder="افزودن فعالیت جدید..." maxlength="100" required>
+          <button class="gold-btn" type="submit">افزودن</button>
+        </form>
+      </div>
+      <div class="card pad">
+        <h3>یادداشت پایان روز</h3>
+        <textarea id="dailyNote" rows="3" placeholder="امروز چه چیزی یاد گرفتم؟ فردا چه چیزی را بهتر انجام می‌دهم؟"></textarea>
+        <button id="saveDaily" class="primary-btn">ذخیره برنامه روز</button>
+      </div>
+    </section>
+
+    <section id="view-performance" class="view">
+      <div class="section-head"><div><span class="eyebrow">02 / PERFORMANCE</span><h2>ثبت عملکرد</h2></div></div>
+      <form id="performanceForm" class="card pad">
+        <div class="form-grid">
+          <div><label for="perfDate">تاریخ</label><input id="perfDate" type="date" required></div>
+          <div><label for="perfSubject">درس</label><select id="perfSubject"><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>عمومی</option></select></div>
+          <div><label for="hours">ساعت مطالعه مفید</label><input id="hours" type="number" min="0" max="24" step="0.25" placeholder="مثلاً ۲.۵" required></div>
+          <div><label for="tests">تعداد تست</label><input id="tests" type="number" min="0" step="1" placeholder="مثلاً ۴۰" required></div>
+          <div><label for="correct">صحیح</label><input id="correct" type="number" min="0" step="1" value="0"></div>
+          <div><label for="wrong">غلط</label><input id="wrong" type="number" min="0" step="1" value="0"></div>
+          <div><label for="blank">نزده</label><input id="blank" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <label for="perfNote">یادداشت</label><textarea id="perfNote" rows="2" placeholder="کیفیت مطالعه، مبحث یا نکته مهم..."></textarea>
+        <button class="primary-btn" type="submit">ثبت عملکرد</button>
+      </form>
+      <div class="card pad"><h3>آخرین ثبت‌ها</h3><div id="performanceList" class="record-list empty">هنوز گزارشی ثبت نشده است.</div></div>
+    </section>
+
+    <section id="view-mistakes" class="view">
+      <div class="section-head"><div><span class="eyebrow">03 / MISTAKE JOURNAL</span><h2>دفتر اشتباهات</h2></div></div>
+      <form id="mistakeForm" class="card pad">
+        <label for="mistakeSubject">درس</label>
+        <select id="mistakeSubject"><option>زیست‌شناسی</option><option>شیمی</option><option>فیزیک</option><option>ریاضی</option><option>عمومی</option></select>
+        <label for="mistakeTopic">مبحث / شماره تست</label><input id="mistakeTopic" placeholder="مثلاً تابع، تست ۲۵">
+        <label for="mistakeCause">علت اشتباه</label>
+        <select id="mistakeCause"><option>ضعف علمی</option><option>فراموشی</option><option>بی‌دقتی</option><option>کمبود تمرین</option><option>مدیریت زمان</option><option>اشتباه محاسباتی</option></select>
+        <label for="mistakeDetail">شرح اشتباه و راه اصلاح</label><textarea id="mistakeDetail" rows="3" placeholder="اشتباه چه بود و دفعه بعد چطور از آن جلوگیری می‌کنم؟" required></textarea>
+        <button class="primary-btn" type="submit">ثبت در دفتر اشتباهات</button>
+      </form>
+      <div class="card pad"><h3>فهرست اشتباهات</h3><div id="mistakeList" class="record-list empty">هنوز موردی ثبت نشده است.</div></div>
+    </section>
+
+    <section id="view-weekly" class="view">
+      <div class="section-head"><div><span class="eyebrow">04 / WEEKLY DASHBOARD</span><h2>داشبورد هفتگی</h2></div><span id="weekRange" class="muted small"></span></div>
+      <div class="stats-grid weekly-stats">
+        <article class="stat card"><span>مجموع مطالعه</span><strong id="weeklyHoursBig">۰</strong><small>ساعت</small></article>
+        <article class="stat card"><span>مجموع تست</span><strong id="weeklyTestsBig">۰</strong><small>تست</small></article>
+        <article class="stat card"><span>میانگین دقت</span><strong id="weeklyAccuracy">—</strong><small>درصد</small></article>
+      </div>
+      <div class="card pad"><h3>عملکرد روزانه</h3><div id="weeklyBars" class="bars"></div></div>
+      <div class="card pad"><h3>گزارش هفتگی من</h3><textarea id="weeklyReflection" rows="4" placeholder="سه موفقیت، سه نقطه قابل اصلاح و هدف هفته بعد..."></textarea><button id="saveWeekly" class="primary-btn">ذخیره گزارش هفتگی</button></div>
+    </section>
+
+    <section id="view-reviews" class="view">
+      <div class="section-head"><div><span class="eyebrow">05 / REVISION CALENDAR</span><h2>تقویم مرور</h2></div></div>
+      <form id="reviewForm" class="card pad">
+        <label for="reviewTopic">نام مبحث</label><input id="reviewTopic" placeholder="مثلاً زیست فصل ۳" required>
+        <div class="form-grid">
+          <div><label for="reviewDate">تاریخ مرور</label><input id="reviewDate" type="date" required></div>
+          <div><label for="reviewType">روش مرور</label><select id="reviewType"><option>یادآوری فعال</option><option>تست ترکیبی</option><option>آزمون زمان‌دار</option><option>مرور شکل‌ها و نکات</option></select></div>
+        </div>
+        <button class="primary-btn" type="submit">افزودن مرور</button>
+      </form>
+      <div class="card pad"><h3>مرورهای برنامه‌ریزی‌شده</h3><div id="reviewList" class="record-list empty">هنوز مروری ثبت نشده است.</div></div>
+      <div class="card pad"><h3>ساخت مرورهای پیشنهادی</h3><p class="muted small">با ثبت تاریخ یادگیری، پنج یادآور در روزهای ۱، ۳، ۷، ۱۴ و ۳۰ ساخته می‌شود.</p><label for="learnedTopic">مبحث</label><input id="learnedTopic" placeholder="نام مبحث"><label for="learnedDate">تاریخ یادگیری</label><input id="learnedDate" type="date"><button id="makeRevisionSet" class="gold-btn">ساخت چرخه مرور</button></div>
+    </section>
+
+    <section class="card pad backup">
+      <span class="eyebrow">YOUR DATA / YOUR CONTROL</span><h3>پشتیبان‌گیری اطلاعات</h3>
+      <p class="muted small">اطلاعات این نسخه به‌صورت محلی در همین مرورگر ذخیره می‌شود. برای انتقال یا محافظت از داده‌ها، مرتباً خروجی پشتیبان بگیر.</p>
+      <div class="backup-actions"><button id="exportBtn" class="gold-btn">دریافت فایل پشتیبان</button><label class="import-btn">بازیابی پشتیبان<input id="importFile" type="file" accept="application/json"></label></div>
+      <button id="resetBtn" class="text-btn">پاک کردن همه اطلاعات</button>
+    </section>
+    <footer>GOLDEN PATH <span>✦</span> استمرار • انضباط • پیشرفت</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

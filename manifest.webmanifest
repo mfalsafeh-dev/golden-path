@@ -1,0 +1,20 @@
+{
+  "name": "GOLDEN PATH | مسیر طلایی",
+  "short_name": "Golden Path",
+  "description": "داشبورد مدیریت مطالعه کنکور تجربی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100f0c",
+  "theme_color": "#15130f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
