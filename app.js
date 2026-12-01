@@ -2,12 +2,12 @@ const KEY="goldenPathData_v1";
 const $=id=>document.getElementById(id);
 const today=()=>new Date().toISOString().slice(0,10);
 const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
-const defaultTasks=["زیست‌شناسی | مطالعه آموزشی","زیست‌شناسی | تست و تحلیل","شیمی | آموزش و تمرین","فیزیک | تست و تحلیل","ریاضی | تمرین و تست","دروس عمومی و سوابق تحصیلی","زبان انگلیسی","مرور مطالب گذشته","فعالیت بدنی"];
+const defaultTasks=["فعالیت بدنی","آزمون زیست شناسی زمان دار با تحلیل","زیست شناسی مرور مطالب قبلی","زیست شناسی حفظ یک گفتار از یک فصل دلخواه","زیست شناسی تحلیل کامل ۵ سؤال کنکور سراسری","زیست شناسی پیشروی مطالب","فیزیک یک مرحله موج آزمون زمان دار","ریاضی تحلیل کامل ۵ سؤال کنکور سراسری","ریاضی ۱۰ تست نزده","ریاضی پیشروی مطالب","ریاضی یک مرحله موج آزمون","زبان انگلیسی ۲۰ لغت","زبان انگلیسی جزوه نیم درس"];
 let data=load();
 let deferredInstall=null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{days:{},performance:[],mistakes:[],reviews:[],weeklyNotes:{}}}catch{return {days:{},performance:[],mistakes:[],reviews:[],weeklyNotes:{}}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
-function dayData(date){if(!data.days[date])data.days[date]={goal:"",note:"",tasks:defaultTasks.map((text,i)=>({id:String(i),text,done:false}))};return data.days[date]}
+function dayData(date){const old=["زیست‌شناسی | مطالعه آموزشی","زیست‌شناسی | تست و تحلیل","شیمی | آموزش و تمرین","فیزیک | تست و تحلیل","ریاضی | تمرین و تست","دروس عمومی و سوابق تحصیلی","زبان انگلیسی","مرور مطالب گذشته","فعالیت بدنی"];if(!data.days[date])data.days[date]={goal:"",note:"",tasks:defaultTasks.map((text,i)=>({id:String(i),text,done:false}))};else if(date===today()&&data.days[date].tasks.length===old.length&&data.days[date].tasks.every((t,i)=>t.text===old[i]))data.days[date].tasks=defaultTasks.map((text,i)=>({id:String(i),text,done:false}));return data.days[date]}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderDaily(){const date=$("dailyDate").value||today(),d=dayData(date);$("dailyGoal").value=d.goal;$("dailyNote").value=d.note;const done=d.tasks.filter(t=>t.done).length,pct=d.tasks.length?Math.round(done/d.tasks.length*100):0;$("taskProgress").style.width=pct+"%";$("taskProgressText").textContent=fa(pct)+"٪ انجام شده • "+fa(done)+" از "+fa(d.tasks.length);
